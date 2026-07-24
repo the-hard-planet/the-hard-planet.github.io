@@ -1,1 +1,3308 @@
-pleeeeease work.
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>The Hard Planet</title>
+
+   <style>
+     /* ==========================================================
+   THE HARD PLANET
+   style.css
+========================================================== */
+
+:root{
+
+    --bg:#05070b;
+    --bg2:#0a1220;
+    --card:#111827;
+    --card2:#182233;
+
+    --accent:#35ff88;
+    --accent2:#00ffaa;
+
+    --text:#ffffff;
+    --muted:#9bb0c8;
+
+    --radius:18px;
+
+    --shadow:
+        0 0 20px rgba(53,255,136,.15);
+
+}
+
+/* ==========================================================
+   Reset
+========================================================== */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:
+        radial-gradient(circle at top,#0d1b30,#05070b);
+
+    color:var(--text);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    overflow-x:hidden;
+
+    line-height:1.6;
+
+}
+
+/* ==========================================================
+   Scrollbar
+========================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#09101d;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--accent);
+
+    border-radius:100px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#7dffc0;
+
+}
+
+/* ==========================================================
+   Selection
+========================================================== */
+
+::selection{
+
+    background:var(--accent);
+
+    color:black;
+
+}
+
+/* ==========================================================
+   Animated Stars
+========================================================== */
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-5;
+
+    opacity:.5;
+
+    background:
+
+    radial-gradient(white 1px,transparent 1px)
+    0 0/45px 45px,
+
+    radial-gradient(#55ffaa 1px,transparent 1px)
+    20px 20px/70px 70px;
+
+    animation:starsMove 120s linear infinite;
+
+}
+
+@keyframes starsMove{
+
+    to{
+
+        transform:translateY(400px);
+
+    }
+
+}
+
+/* ==========================================================
+   Nebula
+========================================================== */
+
+#nebula{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-6;
+
+    background:
+
+        radial-gradient(circle at 20% 20%,
+        rgba(0,255,180,.12),
+        transparent 40%),
+
+        radial-gradient(circle at 80% 60%,
+        rgba(0,180,255,.08),
+        transparent 45%),
+
+        radial-gradient(circle at 50% 80%,
+        rgba(255,0,120,.05),
+        transparent 45%);
+
+    animation:nebula 30s ease-in-out infinite alternate;
+
+}
+
+@keyframes nebula{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.15);
+
+    }
+
+}
+
+/* ==========================================================
+   Planet
+========================================================== */
+
+#planet{
+
+    position:fixed;
+
+    right:80px;
+
+    top:120px;
+
+    width:260px;
+
+    height:260px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle at 35% 30%,
+
+    #70ffc3,
+
+    #228b5d 65%,
+
+    #0a3d2b);
+
+    box-shadow:
+
+    0 0 60px rgba(53,255,136,.35),
+
+    0 0 120px rgba(53,255,136,.15);
+
+    animation:
+
+        rotatePlanet 35s linear infinite,
+
+        glowPlanet 6s ease-in-out infinite;
+
+}
+
+#planet::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:25px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(255,255,255,.05);
+
+}
+
+#planet::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:-35px;
+
+    top:115px;
+
+    width:330px;
+
+    height:45px;
+
+    border:
+
+    4px solid rgba(130,255,200,.8);
+
+    border-radius:50%;
+
+    transform:rotate(-18deg);
+
+}
+
+@keyframes rotatePlanet{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes glowPlanet{
+
+    50%{
+
+        box-shadow:
+
+        0 0 90px rgba(53,255,136,.55),
+
+        0 0 180px rgba(53,255,136,.25);
+
+    }
+
+}
+
+/* ==========================================================
+   Navigation
+========================================================== */
+
+nav{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 50px;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(0,0,0,.45);
+
+    border-bottom:
+
+    1px solid rgba(255,255,255,.05);
+
+}
+
+.logo{
+
+    font-size:1.3rem;
+
+    color:var(--accent);
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+}
+
+nav ul{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:30px;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+nav a:hover{
+
+    color:var(--accent);
+
+}
+
+/* ==========================================================
+   Hero
+========================================================== */
+
+header{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+
+}
+
+.heroText{
+
+    max-width:800px;
+
+}
+
+.heroText h1{
+
+    font-size:5rem;
+
+    color:var(--accent);
+
+    text-shadow:
+
+    0 0 20px rgba(53,255,136,.8);
+
+}
+
+.heroText p{
+
+    color:var(--muted);
+
+    margin:25px 0;
+
+    font-size:1.2rem;
+
+}
+
+/* ==========================================================
+   Buttons
+========================================================== */
+
+.button{
+
+    display:inline-block;
+
+    padding:15px 34px;
+
+    border-radius:999px;
+
+    border:2px solid var(--accent);
+
+    color:var(--accent);
+
+    text-decoration:none;
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.button:hover{
+
+    background:var(--accent);
+
+    color:black;
+
+    box-shadow:
+
+    0 0 30px rgba(53,255,136,.6);
+
+}
+
+/* ==========================================================
+   Sections
+========================================================== */
+
+section{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:80px 25px;
+
+}
+
+section h2{
+
+    color:var(--accent);
+
+    margin-bottom:25px;
+
+    font-size:2rem;
+
+}
+
+/* ==========================================================
+   Cards
+========================================================== */
+
+.card{
+
+    background:
+
+    linear-gradient(
+
+    145deg,
+
+    var(--card),
+
+    var(--card2));
+
+    border-radius:var(--radius);
+
+    padding:28px;
+
+    border:
+
+    1px solid rgba(255,255,255,.08);
+
+    box-shadow:var(--shadow);
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:var(--accent);
+
+    box-shadow:
+
+    0 0 35px rgba(53,255,136,.25);
+
+}
+
+/* ==========================================================
+   Grid
+========================================================== */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:25px;
+
+}
+
+.project{
+
+    background:
+
+    rgba(255,255,255,.03);
+
+    border-radius:16px;
+
+    padding:25px;
+
+    transition:.35s;
+
+}
+
+.project:hover{
+
+    background:
+
+    rgba(53,255,136,.08);
+
+    transform:translateY(-5px);
+
+}
+
+/* ==========================================================
+   Gallery
+========================================================== */
+
+.gallery{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+.imageCard{
+
+    height:180px;
+
+    border-radius:18px;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #1b2b40,
+    #0e1826);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.3s;
+
+}
+
+.imageCard:hover{
+
+    transform:scale(1.03);
+
+    border-color:var(--accent);
+
+}
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media(max-width:900px){
+
+nav{
+
+flex-direction:column;
+
+gap:20px;
+
+padding:20px;
+
+}
+
+nav ul{
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.heroText h1{
+
+font-size:3rem;
+
+}
+
+#planet{
+
+width:170px;
+
+height:170px;
+
+right:20px;
+
+top:100px;
+
+opacity:.6;
+
+}
+
+}
+     /* ==========================================================
+   TERMINAL
+========================================================== */
+
+#terminal{
+
+    background:#050505;
+
+    border:1px solid rgba(53,255,136,.25);
+
+    border-radius:18px;
+
+    padding:20px;
+
+    box-shadow:
+        0 0 35px rgba(53,255,136,.15);
+
+    overflow:hidden;
+
+}
+
+#terminalOutput{
+
+    height:320px;
+
+    overflow-y:auto;
+
+    padding:15px;
+
+    color:#35ff88;
+
+    font-family:
+        Consolas,
+        monospace;
+
+    white-space:pre-wrap;
+
+    line-height:1.6;
+
+}
+
+#terminalInput{
+
+    width:100%;
+
+    margin-top:15px;
+
+    padding:15px;
+
+    background:#111;
+
+    color:#35ff88;
+
+    border:none;
+
+    border-top:1px solid rgba(53,255,136,.2);
+
+    outline:none;
+
+    font-family:Consolas,monospace;
+
+    font-size:1rem;
+
+}
+
+/* ==========================================================
+   LOADING SCREEN
+========================================================== */
+
+#loading{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#05070b;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:5000;
+
+    transition:1s;
+
+}
+
+#boot{
+
+    text-align:center;
+
+}
+
+#boot h1{
+
+    color:var(--accent);
+
+    letter-spacing:5px;
+
+    font-size:3rem;
+
+}
+
+#boot p{
+
+    color:var(--muted);
+
+    margin-top:20px;
+
+}
+
+/* ==========================================================
+   FADE ANIMATIONS
+========================================================== */
+
+.fade{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+    transition:1s;
+
+}
+
+.fade.visible{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+/* ==========================================================
+   SKILLS
+========================================================== */
+
+.skills{
+
+    display:grid;
+
+    gap:18px;
+
+}
+
+.skill{
+
+    background:#111827;
+
+    border-radius:16px;
+
+    padding:18px;
+
+}
+
+.skill span{
+
+    display:block;
+
+    margin-bottom:8px;
+
+}
+
+.bar{
+
+    height:10px;
+
+    border-radius:100px;
+
+    background:#222;
+
+    overflow:hidden;
+
+}
+
+.fill{
+
+    height:100%;
+
+    width:0%;
+
+    background:linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent2));
+
+    animation:fillBar 2s forwards;
+
+}
+
+@keyframes fillBar{
+
+    to{
+
+        width:85%;
+
+    }
+
+}
+
+/* ==========================================================
+   JOURNAL
+========================================================== */
+
+.timeline{
+
+    position:relative;
+
+    margin-left:20px;
+
+    border-left:2px solid var(--accent);
+
+    padding-left:30px;
+
+}
+
+.entry{
+
+    margin-bottom:40px;
+
+}
+
+.entry h3{
+
+    color:var(--accent);
+
+}
+
+.entry p{
+
+    color:var(--muted);
+
+}
+
+/* ==========================================================
+   CONTACT
+========================================================== */
+
+.contactGrid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+.contactCard{
+
+    background:var(--card);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.contactCard:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+        0 0 25px rgba(53,255,136,.25);
+
+}
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer{
+
+    text-align:center;
+
+    padding:60px 20px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    color:var(--muted);
+
+}
+
+footer small{
+
+    display:block;
+
+    margin-top:10px;
+
+}
+
+/* ==========================================================
+   SCROLL BAR
+========================================================== */
+
+#scrollBar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:0%;
+
+    height:4px;
+
+    background:
+        linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent2));
+
+    z-index:99999;
+
+}
+
+/* ==========================================================
+   FLOATING GLOW
+========================================================== */
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:700px;
+
+    height:700px;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:
+
+    radial-gradient(
+
+    circle,
+
+    rgba(53,255,136,.12),
+
+    transparent 70%);
+
+    filter:blur(80px);
+
+    animation:pulse 12s ease-in-out infinite;
+
+    z-index:-10;
+
+}
+
+@keyframes pulse{
+
+0%,100%{
+
+transform:translate(-50%,-50%) scale(1);
+
+opacity:.3;
+
+}
+
+50%{
+
+transform:translate(-50%,-50%) scale(1.25);
+
+opacity:.8;
+
+}
+
+}
+
+/* ==========================================================
+   SHOOTING STAR
+========================================================== */
+
+.shootingStar{
+
+    position:fixed;
+
+    width:2px;
+
+    height:180px;
+
+    background:
+
+    linear-gradient(
+
+    white,
+
+    transparent);
+
+    transform:rotate(45deg);
+
+    box-shadow:0 0 20px white;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+
+/* ==========================================================
+   BUTTON SHIMMER
+========================================================== */
+
+.button::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-120%;
+
+    top:0;
+
+    width:120%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.4),
+
+    transparent);
+
+    transition:.8s;
+
+}
+
+.button:hover::before{
+
+    left:120%;
+
+}
+
+/* ==========================================================
+   IMAGE HOVER
+========================================================== */
+
+.imageCard{
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.imageCard::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+
+    transparent,
+
+    rgba(53,255,136,.2));
+
+    opacity:0;
+
+    transition:.3s;
+
+}
+
+.imageCard:hover::after{
+
+    opacity:1;
+
+}
+
+/* ==========================================================
+   TEXT EFFECTS
+========================================================== */
+
+.glow{
+
+    color:var(--accent);
+
+    text-shadow:
+
+    0 0 10px var(--accent),
+
+    0 0 25px var(--accent);
+
+}
+
+.center{
+
+    text-align:center;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media(max-width:700px){
+
+#terminalOutput{
+
+height:220px;
+
+}
+
+#boot h1{
+
+font-size:2rem;
+
+}
+
+.timeline{
+
+margin-left:0;
+
+padding-left:18px;
+
+}
+
+.contactGrid{
+
+grid-template-columns:1fr;
+
+}
+
+.gallery{
+
+grid-template-columns:1fr;
+
+}
+
+.heroText{
+
+padding-top:60px;
+
+}
+
+}
+     /* ==========================================================
+   VERSION 2 VISUAL UPGRADE
+========================================================== */
+
+/* Animated Background */
+
+body{
+
+    background:
+    radial-gradient(circle at top,#12203b,#05070b);
+
+    background-size:400% 400%;
+
+    animation:backgroundShift 20s ease infinite;
+
+}
+
+@keyframes backgroundShift{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* Floating Planet */
+
+#planet{
+
+    animation:
+        rotatePlanet 35s linear infinite,
+        glowPlanet 8s ease-in-out infinite,
+        floatPlanet 8s ease-in-out infinite;
+
+}
+
+@keyframes floatPlanet{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+/* Glass Navigation */
+
+nav{
+
+background:rgba(8,12,20,.55);
+
+backdrop-filter:blur(18px);
+
+box-shadow:
+
+0 10px 40px rgba(0,0,0,.4);
+
+}
+
+/* Logo Animation */
+
+.logo{
+
+animation:logoGlow 4s infinite alternate;
+
+}
+
+@keyframes logoGlow{
+
+from{
+
+text-shadow:
+0 0 8px var(--accent);
+
+}
+
+to{
+
+text-shadow:
+
+0 0 20px var(--accent),
+
+0 0 40px var(--accent);
+
+}
+
+}
+
+/* Hero */
+
+.heroText h1{
+
+letter-spacing:5px;
+
+animation:titleFloat 6s ease-in-out infinite;
+
+}
+
+@keyframes titleFloat{
+
+0%,100%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-6px);
+
+}
+
+}
+
+/* Subtitle */
+
+.heroText p{
+
+max-width:700px;
+
+margin:auto;
+
+margin-top:25px;
+
+margin-bottom:35px;
+
+}
+
+/* Better Cards */
+
+.card{
+
+backdrop-filter:blur(20px);
+
+background:
+
+linear-gradient(
+
+145deg,
+
+rgba(30,40,55,.8),
+
+rgba(18,25,38,.8));
+
+}
+
+.card:hover{
+
+transform:
+
+translateY(-8px)
+
+scale(1.02);
+
+}
+
+/* Project Hover */
+
+.project{
+
+cursor:pointer;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.project::before{
+
+content:"";
+
+position:absolute;
+
+left:-100%;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.15),
+
+transparent);
+
+transition:.8s;
+
+}
+
+.project:hover::before{
+
+left:120%;
+
+}
+
+/* Gallery */
+
+.imageCard{
+
+cursor:pointer;
+
+background:
+
+linear-gradient(
+
+135deg,
+
+#13243c,
+
+#08111d);
+
+}
+
+.imageCard:hover{
+
+transform:
+
+translateY(-10px)
+
+scale(1.04);
+
+}
+
+/* Terminal Glow */
+
+#terminal{
+
+box-shadow:
+
+0 0 30px rgba(53,255,136,.15),
+
+0 0 60px rgba(53,255,136,.05);
+
+}
+
+#terminalInput:focus{
+
+box-shadow:
+
+0 0 15px rgba(53,255,136,.4);
+
+}
+
+/* Links */
+
+a{
+
+transition:.3s;
+
+}
+
+a:hover{
+
+text-shadow:
+
+0 0 15px var(--accent);
+
+}
+
+/* Floating Animation */
+
+.float{
+
+animation:float 5s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+/* Divider */
+
+.divider{
+
+width:120px;
+
+height:3px;
+
+margin:25px auto;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+var(--accent),
+
+transparent);
+
+}
+
+/* Nice Lists */
+
+ul{
+
+padding-left:25px;
+
+}
+
+li{
+
+margin-bottom:10px;
+
+}
+
+/* Code Blocks */
+
+code{
+
+background:#101820;
+
+padding:3px 8px;
+
+border-radius:6px;
+
+color:var(--accent);
+
+}
+
+/* Selection */
+
+::selection{
+
+background:var(--accent);
+
+color:#000;
+
+}
+
+/* Custom Cursor */
+
+body{
+
+cursor:crosshair;
+
+}
+
+/* Footer */
+
+footer{
+
+background:
+
+linear-gradient(
+
+180deg,
+
+transparent,
+
+#04070c);
+
+}
+
+/* Footer Glow */
+
+footer p{
+
+opacity:.7;
+
+transition:.3s;
+
+}
+
+footer p:hover{
+
+opacity:1;
+
+color:var(--accent);
+
+}
+
+/* Scroll Animations */
+
+.reveal{
+
+opacity:0;
+
+transform:translateY(40px);
+
+transition:1s;
+
+}
+
+.reveal.active{
+
+opacity:1;
+
+transform:none;
+
+}
+
+/* Mobile */
+
+@media(max-width:700px){
+
+.heroText h1{
+
+font-size:2.6rem;
+
+}
+
+.heroText p{
+
+font-size:1rem;
+
+}
+
+.logo{
+
+font-size:1rem;
+
+}
+
+}
+      </style>
+
+</head>
+
+<body>
+
+<!-- ==========================================================
+     Loading Screen
+=========================================================== -->
+
+
+
+
+
+</div>
+
+<!-- ==========================================================
+     Background
+=========================================================== -->
+
+<div id="stars"></div>
+
+<div id="nebula"></div>
+
+<div id="planet"></div>
+
+<div id="shootingStars"></div>
+
+<!-- ==========================================================
+     Navigation
+=========================================================== -->
+
+<nav>
+
+    <div class="logo">
+
+        THE HARD PLANET
+
+    </div>
+
+    <ul>
+
+        <li><a href="#hero">Home</a></li>
+
+        <li><a href="#about">About</a></li>
+
+        <li><a href="#projects">Projects</a></li>
+
+        <li><a href="#journal">Journal</a></li>
+
+        <li><a href="#gallery">Gallery</a></li>
+
+        <li><a href="#terminal">Terminal</a></li>
+
+        <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- ==========================================================
+     Hero
+=========================================================== -->
+
+<header id="hero">
+
+    <div class="heroText">
+
+        <h1 id="title">
+
+            THE HARD PLANET
+
+        </h1>
+
+        <p>
+
+            A personal world built from code,
+            creativity,
+            and curiosity.
+
+        </p>
+
+        <a href="#about" class="button">
+
+            ENTER
+
+        </a>
+
+    </div>
+
+</header>
+
+<!-- ==========================================================
+     About
+=========================================================== -->
+
+<section id="about">
+
+    <div class="card">
+
+        <h2>
+
+            About
+
+        </h2>
+
+        <p>
+
+            Welcome to The Hard Planet.
+
+            This is my home on the Internet.
+            Here you'll find projects,
+            experiments,
+            ideas,
+            and whatever else I decide to build.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==========================================================
+     Projects
+=========================================================== -->
+
+<section id="projects">
+
+<h2>
+
+Projects
+
+</h2>
+
+<div class="grid">
+
+<div class="project">
+
+<h3>
+
+Website
+
+</h3>
+
+<p>
+
+The Hard Planet itself.
+
+</p>
+
+</div>
+
+<div class="project">
+
+<h3>
+
+GitHub
+
+</h3>
+
+<p>
+
+Open source repositories.
+
+</p>
+
+</div>
+
+<div class="project">
+
+<h3>
+
+Experiments
+
+</h3>
+
+<p>
+
+Random programming ideas.
+
+</p>
+
+</div>
+
+<div class="project">
+
+<h3>
+
+Archive
+
+</h3>
+
+<p>
+
+Older creations.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================================
+     Journal
+=========================================================== -->
+
+<section id="journal">
+
+<h2>
+
+Journal
+
+</h2>
+
+<div class="card">
+
+<p>
+
+No transmissions yet...
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ==========================================================
+     Gallery
+=========================================================== -->
+
+<section id="gallery">
+
+<h2>
+
+Gallery
+
+</h2>
+
+<div class="gallery">
+
+<div class="imageCard"></div>
+
+<div class="imageCard"></div>
+
+<div class="imageCard"></div>
+
+<div class="imageCard"></div>
+
+<div class="imageCard"></div>
+
+<div class="imageCard"></div>
+
+</div>
+
+</section>
+
+<!-- ==========================================================
+     Terminal
+=========================================================== -->
+
+<section id="terminalSection">
+
+<h2>
+
+Terminal
+
+</h2>
+
+<div id="terminal">
+
+<div id="terminalOutput">
+
+The Hard Planet Terminal
+
+Type "help"
+
+</div>
+
+<input
+
+id="terminalInput"
+
+type="text"
+
+placeholder="Enter command...">
+
+</div>
+
+</section>
+<section id="mission">
+
+    <h2>Mission Control</h2>
+
+    <div class="card">
+
+        <h3>Current Status</h3>
+
+        <p>
+            🟢 Planet Online
+        </p>
+
+        <p>
+            🌌 Galactic Connection Stable
+        </p>
+
+        <p>
+            🚀 Exploration Mode Active
+        </p>
+
+        <p>
+            💻 Terminal Ready
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Projects</h3>
+            <p>12 Active</p>
+        </div>
+
+        <div class="card">
+            <h3>Repositories</h3>
+            <p>GitHub Connected</p>
+        </div>
+
+        <div class="card">
+            <h3>Visitors</h3>
+            <p>Unknown</p>
+        </div>
+
+        <div class="card">
+            <h3>Transmission</h3>
+            <p>Awaiting Signal...</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="logs">
+
+    <h2>Captain's Log</h2>
+
+    <div class="card">
+
+        <h3>Entry #001</h3>
+
+        <p>
+            The Hard Planet has officially gone online.
+            Future updates will expand the system,
+            add new projects,
+            and improve the explorer experience.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Entry #002</h3>
+
+        <p>
+            Long-range scanners report an endless universe
+            of ideas waiting to become reality.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="links">
+
+    <h2>Navigation Hub</h2>
+
+    <div class="grid">
+
+        <a class="button" href="#about">About</a>
+
+        <a class="button" href="#projects">Projects</a>
+
+        <a class="button" href="#journal">Journal</a>
+
+        <a class="button" href="#terminalSection">Terminal</a>
+
+        <a class="button" href="#contact">Contact</a>
+
+    </div>
+
+</section>
+<!-- ==========================================================
+     Contact
+=========================================================== -->
+
+<section id="contact">
+
+<div class="card">
+
+<h2>
+
+Contact
+
+</h2>
+
+<p>
+
+GitHub
+
+</p>
+
+<p>
+
+Email
+
+</p>
+
+<p>
+
+Discord
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ==========================================================
+     Footer
+=========================================================== -->
+
+<footer>
+
+<p>
+
+© 2026
+
+The Hard Planet
+
+</p>
+
+</footer>
+
+<script>
+  /* ==========================================================
+   THE HARD PLANET
+   script.js
+========================================================== */
+
+"use strict";
+
+/* ==========================================================
+   Helper Functions
+========================================================== */
+
+const $ = id => document.getElementById(id);
+
+const random = (min,max)=>
+Math.random()*(max-min)+min;
+
+/* ==========================================================
+   Boot Screen
+========================================================== */
+
+window.addEventListener("load",()=>{
+
+const loading=$("loading");
+
+const bootText=$("bootText");
+
+if(bootText){
+
+const messages=[
+
+"Initializing Hard Planet OS...",
+"Loading Interface...",
+"Scanning Deep Space...",
+"Preparing Terminal...",
+"Connecting...",
+"Complete."
+
+];
+
+let i=0;
+
+const timer=setInterval(()=>{
+
+bootText.textContent=messages[i];
+
+i++;
+
+if(i>=messages.length){
+
+clearInterval(timer);
+
+setTimeout(()=>{
+
+loading.style.opacity="0";
+
+loading.style.pointerEvents="none";
+
+setTimeout(()=>{
+
+loading.remove();
+
+},1200);
+
+},800);
+
+}
+
+},500);
+
+}
+
+});
+
+/* ==========================================================
+   Typing Animation
+========================================================== */
+
+const title=$("title");
+
+if(title){
+
+const text="THE HARD PLANET";
+
+let i=0;
+
+(function type(){
+
+if(i<text.length){
+
+title.textContent+=text[i];
+
+i++;
+
+setTimeout(type,90);
+
+}
+
+})();
+
+}
+
+/* ==========================================================
+   Fade In Observer
+========================================================== */
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("visible");
+
+}
+
+});
+
+},{threshold:.2});
+
+document.querySelectorAll(".card,.project,.imageCard")
+.forEach(item=>{
+
+item.classList.add("fade");
+
+observer.observe(item);
+
+});
+
+/* ==========================================================
+   Scroll Progress
+========================================================== */
+
+const scrollBar=$("scrollBar");
+
+window.addEventListener("scroll",()=>{
+
+if(!scrollBar)return;
+
+const max=document.documentElement.scrollHeight-window.innerHeight;
+
+const percent=(window.scrollY/max)*100;
+
+scrollBar.style.width=percent+"%";
+
+});
+
+/* ==========================================================
+   Shooting Stars
+========================================================== */
+
+function createStar(){
+
+const star=document.createElement("div");
+
+star.className="shootingStar";
+
+star.style.left=random(0,window.innerWidth)+"px";
+
+star.style.top="-200px";
+
+document.body.appendChild(star);
+
+let y=-200;
+
+const speed=random(8,16);
+
+const timer=setInterval(()=>{
+
+y+=speed;
+
+star.style.transform=
+`translateY(${y}px) rotate(45deg)`;
+
+if(y>window.innerHeight+300){
+
+clearInterval(timer);
+
+star.remove();
+
+}
+
+},16);
+
+}
+
+setInterval(createStar,5000);
+
+/* ==========================================================
+   Terminal
+========================================================== */
+
+const terminalInput=$("terminalInput");
+
+const terminalOutput=$("terminalOutput");
+
+const commands={
+
+help:`
+
+Available Commands
+
+help
+
+about
+
+planet
+
+projects
+
+journal
+
+github
+
+date
+
+clear
+
+theme
+
+scan
+
+whoami
+
+`,
+
+about:`
+
+The Hard Planet
+
+A personal world built from code.
+
+`,
+
+planet:`
+
+Status: ONLINE
+
+Visitors: Unknown
+
+Orbit Stable
+
+`,
+
+projects:`
+
+Projects
+
+• Websites
+
+• Programming
+
+• Experiments
+
+• Utilities
+
+`,
+
+journal:`
+
+No journal entries found.
+
+`,
+
+github:`
+
+https://github.com/the-hard-planet
+
+`,
+
+date:()=>new Date().toString(),
+
+theme:`
+
+Theme System
+
+Coming Soon
+
+`,
+
+scan:`
+
+Scanning...
+
+Stars: 924
+
+Planets: 12
+
+Lifeforms: 1
+
+`,
+
+whoami:`
+
+Explorer
+
+Welcome home.
+
+`
+
+};
+
+if(terminalInput){
+
+terminalInput.addEventListener("keydown",e=>{
+
+if(e.key!=="Enter")return;
+
+const cmd=terminalInput.value
+.trim()
+.toLowerCase();
+
+terminalOutput.innerHTML+=
+
+`\n\n> ${cmd}\n`;
+
+if(cmd==="clear"){
+
+terminalOutput.innerHTML="";
+
+}
+
+else if(typeof commands[cmd]==="function"){
+
+terminalOutput.innerHTML+=commands[cmd]();
+
+}
+
+else if(commands[cmd]){
+
+terminalOutput.innerHTML+=commands[cmd];
+
+}
+
+else{
+
+terminalOutput.innerHTML+=
+
+"Unknown command.";
+
+}
+
+terminalInput.value="";
+
+terminalOutput.scrollTop=
+terminalOutput.scrollHeight;
+
+});
+
+}
+
+/* ==========================================================
+   Smooth Nav Highlight
+========================================================== */
+
+const sections=document.querySelectorAll("section");
+
+const links=document.querySelectorAll("nav a");
+
+window.addEventListener("scroll",()=>{
+
+let current="";
+
+sections.forEach(section=>{
+
+const top=section.offsetTop-120;
+
+if(window.scrollY>=top){
+
+current=section.id;
+
+}
+
+});
+
+links.forEach(link=>{
+
+link.style.color="white";
+
+if(link.getAttribute("href")==="#"+current){
+
+link.style.color="#35ff88";
+
+}
+
+});
+
+});
+
+/* ==========================================================
+   Console Message
+========================================================== */
+
+console.clear();
+
+console.log("%cTHE HARD PLANET",
+"font-size:30px;color:#35ff88;font-weight:bold;");
+
+console.log("Welcome, Explorer.");
+
+console.log("Source code is meant to be explored.");
+  
+  /* ==========================================================
+   THEME SYSTEM
+========================================================== */
+
+const themes = {
+    green: {
+        accent: "#35ff88",
+        accent2: "#00ffaa"
+    },
+    blue: {
+        accent: "#4db8ff",
+        accent2: "#7dd3fc"
+    },
+    purple: {
+        accent: "#b366ff",
+        accent2: "#ff66cc"
+    },
+    orange: {
+        accent: "#ff9933",
+        accent2: "#ffd166"
+    },
+    red: {
+        accent: "#ff5555",
+        accent2: "#ff9999"
+    }
+};
+
+function setTheme(name){
+
+    if(!themes[name]) return;
+
+    document.documentElement.style
+        .setProperty("--accent",themes[name].accent);
+
+    document.documentElement.style
+        .setProperty("--accent2",themes[name].accent2);
+
+    localStorage.setItem("planetTheme",name);
+
+}
+
+const savedTheme = localStorage.getItem("planetTheme");
+
+if(savedTheme){
+
+    setTheme(savedTheme);
+
+}
+
+/* ==========================================================
+   SECRET COMMANDS
+========================================================== */
+
+commands.matrix = `
+Wake up, Explorer...
+
+The universe has you.
+`;
+
+commands.konami = `
+🎉 Secret unlocked.
+
+Welcome to Developer Mode.
+`;
+
+commands.sudo = `
+Permission denied.
+
+Nice try.
+`;
+
+commands.hello = `
+Hello there 👋
+`;
+
+commands.credits = `
+The Hard Planet
+
+Created by Josiah.
+
+Powered by HTML, CSS and JavaScript.
+`;
+
+commands.version = `
+Hard Planet OS
+
+Version 0.1 Alpha
+`;
+  commands.poligonostic = () => {
+    window.location.href = "https://poligonostic.github.io";
+};
+
+commands["we-ar"] = () => {
+    window.location.href = "https://weather-arkansas.github.io";
+};
+
+commands.spoogle = () => {
+    window.location.href = "https://spoogle-search.github.io";
+};
+
+  commands.developer = () => {
+
+    console.log(`
+████████╗██╗  ██╗██████╗
+╚══██╔══╝██║  ██║██╔══██╗
+   ██║   ███████║██████╔╝
+   ██║   ██╔══██║██╔═══╝
+   ██║   ██║  ██║██║
+   ╚═╝   ╚═╝  ╚═╝╚═╝
+
+THE HARD PLANET
+`);
+
+    return "Developer message printed to the console.";
+
+};
+
+commands.blue = ()=>setTheme("blue");
+commands.green = ()=>setTheme("green");
+commands.purple = ()=>setTheme("purple");
+commands.orange = ()=>setTheme("orange");
+commands.red = ()=>setTheme("red");
+
+/* ==========================================================
+   RANDOM SPACE FACTS
+========================================================== */
+
+const facts=[
+
+"The Sun contains over 99% of the Solar System's mass.",
+
+"One day on Venus is longer than one year.",
+
+"Neutron stars can spin hundreds of times each second.",
+
+"There are billions of galaxies in the observable universe.",
+
+"Jupiter has dozens of moons.",
+
+"Saturn would float in water if there were a large enough ocean."
+
+];
+
+console.log(
+"%cSpace Fact",
+"color:cyan;font-size:18px;"
+);
+
+console.log(
+facts[Math.floor(Math.random()*facts.length)]
+);
+
+/* ==========================================================
+   KEYBOARD SHORTCUTS
+========================================================== */
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="`"){
+
+terminalInput.focus();
+
+}
+
+if(e.key==="Escape"){
+
+terminalInput.blur();
+
+}
+
+});
+
+/* ==========================================================
+   DOUBLE CLICK TITLE
+========================================================== */
+
+if(title){
+
+title.addEventListener("dblclick",()=>{
+
+title.textContent="WELCOME, EXPLORER";
+
+setTimeout(()=>{
+
+title.textContent="THE HARD PLANET";
+
+},3000);
+
+});
+
+}
+
+/* ==========================================================
+   PROJECT CLICK EFFECT
+========================================================== */
+
+document.querySelectorAll(".project")
+.forEach(project=>{
+
+project.addEventListener("click",()=>{
+
+project.style.transform="scale(.97)";
+
+setTimeout(()=>{
+
+project.style.transform="";
+
+},180);
+
+});
+
+});
+
+/* ==========================================================
+   SIMPLE LIGHTBOX
+========================================================== */
+
+document.querySelectorAll(".imageCard")
+.forEach(card=>{
+
+card.addEventListener("click",()=>{
+
+const overlay=document.createElement("div");
+
+overlay.style.position="fixed";
+overlay.style.inset="0";
+overlay.style.background="rgba(0,0,0,.8)";
+overlay.style.display="flex";
+overlay.style.justifyContent="center";
+overlay.style.alignItems="center";
+overlay.style.zIndex="9999";
+
+const box=document.createElement("div");
+
+box.style.width="70%";
+box.style.maxWidth="700px";
+box.style.height="450px";
+box.style.borderRadius="18px";
+box.style.background=
+"linear-gradient(135deg,#162335,#0d1520)";
+
+box.style.border=
+"2px solid var(--accent)";
+
+overlay.appendChild(box);
+
+overlay.onclick=()=>overlay.remove();
+
+document.body.appendChild(overlay);
+
+});
+
+});
+
+/* ==========================================================
+   WELCOME MESSAGE
+========================================================== */
+
+setTimeout(()=>{
+
+console.log(
+
+"%cWelcome to The Hard Planet.",
+
+"font-size:20px;color:#35ff88;"
+
+);
+
+},1000);
+
+/* ==========================================================
+   RANDOM QUOTE
+========================================================== */
+
+const quotes=[
+
+"Keep exploring.",
+
+"Every planet begins with one line of code.",
+
+"The universe rewards curiosity.",
+
+"Build something awesome today.",
+
+"Never stop experimenting."
+
+];
+
+console.log(
+
+quotes[
+Math.floor(Math.random()*quotes.length)
+]
+
+);
+
+/* ==========================================================
+   SETTINGS
+========================================================== */
+
+const settings={
+
+animations:true,
+
+music:false,
+
+theme:savedTheme||"green"
+
+};
+
+localStorage.setItem(
+
+"planetSettings",
+
+JSON.stringify(settings)
+
+);
+
+/* ==========================================================
+   END OF PART 2
+========================================================== */
+
+console.log(
+"%cScript Part 2 Loaded",
+"color:#35ff88;font-size:18px;"
+);
+  
+  /* ==========================================================
+   PART 3
+   Hard Planet OS Extras
+========================================================== */
+
+/* ==========================================================
+   Digital Clock
+========================================================== */
+
+function updateClock(){
+
+    const clock=document.getElementById("clock");
+
+    if(!clock) return;
+
+    const now=new Date();
+
+    clock.textContent=
+        now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+/* ==========================================================
+   Random Welcome Message
+========================================================== */
+
+const welcomes=[
+
+"Welcome back, Explorer.",
+
+"Systems nominal.",
+
+"Planet online.",
+
+"Awaiting your next creation.",
+
+"Enjoy your stay."
+
+];
+
+console.log(
+
+welcomes[
+Math.floor(Math.random()*welcomes.length)
+]
+
+);
+
+/* ==========================================================
+   Planet Hover
+========================================================== */
+
+const planet=document.getElementById("planet");
+
+if(planet){
+
+planet.addEventListener("mouseenter",()=>{
+
+planet.style.transition=".4s";
+
+planet.style.transform="scale(1.08) rotate(15deg)";
+
+});
+
+planet.addEventListener("mouseleave",()=>{
+
+planet.style.transform="";
+
+});
+
+}
+
+/* ==========================================================
+   Random Background Color Shift
+========================================================== */
+
+setInterval(()=>{
+
+const hue=Math.floor(Math.random()*20);
+
+document.body.style.filter=
+`hue-rotate(${hue}deg)`;
+
+},12000);
+
+/* ==========================================================
+   Matrix Mode
+========================================================== */
+
+function matrixMode(){
+
+document.body.style.background="#000";
+
+document.body.style.color="#00ff00";
+
+terminalOutput.innerHTML+=`
+
+Matrix Mode Enabled
+
+`;
+
+}
+
+commands.matrix=matrixMode;
+
+/* ==========================================================
+   Disco Mode
+========================================================== */
+
+commands.disco=()=>{
+
+let i=0;
+
+const colors=[
+
+"#35ff88",
+
+"#00ccff",
+
+"#ff55ff",
+
+"#ff5555",
+
+"#ffee00"
+
+];
+
+const timer=setInterval(()=>{
+
+document.documentElement.style
+.setProperty("--accent",colors[i]);
+
+i++;
+
+if(i>=colors.length){
+
+i=0;
+
+}
+
+},250);
+
+setTimeout(()=>{
+
+clearInterval(timer);
+
+setTheme("green");
+
+},5000);
+
+};
+
+/* ==========================================================
+   Boot Sound
+========================================================== */
+
+function beep(freq,time){
+
+const ctx=new AudioContext();
+
+const osc=ctx.createOscillator();
+
+const gain=ctx.createGain();
+
+osc.connect(gain);
+
+gain.connect(ctx.destination);
+
+osc.frequency.value=freq;
+
+osc.start();
+
+gain.gain.setValueAtTime(.08,ctx.currentTime);
+
+gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+time);
+
+osc.stop(ctx.currentTime+time);
+
+}
+
+setTimeout(()=>{
+
+try{
+
+beep(420,.12);
+
+setTimeout(()=>beep(620,.12),180);
+
+}
+
+catch{}
+
+},500);
+
+/* ==========================================================
+   Konami Code
+========================================================== */
+
+const code=[];
+
+const konami=[
+
+"ArrowUp",
+
+"ArrowUp",
+
+"ArrowDown",
+
+"ArrowDown",
+
+"ArrowLeft",
+
+"ArrowRight",
+
+"ArrowLeft",
+
+"ArrowRight",
+
+"b",
+
+"a"
+
+];
+
+document.addEventListener("keydown",e=>{
+
+code.push(e.key);
+
+code.splice(-10,code.length-10);
+
+if(code.join()==konami.join()){
+
+alert("🚀 Secret Unlocked!");
+
+document.body.classList.toggle("glow");
+
+}
+
+});
+
+/* ==========================================================
+   Scroll To Top
+========================================================== */
+
+const topButton=document.createElement("button");
+
+topButton.textContent="▲";
+
+topButton.id="topButton";
+
+topButton.style.position="fixed";
+topButton.style.bottom="20px";
+topButton.style.right="20px";
+topButton.style.width="45px";
+topButton.style.height="45px";
+topButton.style.borderRadius="50%";
+topButton.style.border="none";
+topButton.style.cursor="pointer";
+topButton.style.display="none";
+topButton.style.background="var(--accent)";
+topButton.style.color="#000";
+topButton.style.fontWeight="bold";
+
+document.body.appendChild(topButton);
+
+window.addEventListener("scroll",()=>{
+
+topButton.style.display=
+
+window.scrollY>300
+
+?
+
+"block"
+
+:
+
+"none";
+
+});
+
+topButton.onclick=()=>{
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+};
+
+/* ==========================================================
+   FPS Counter
+========================================================== */
+
+let last=performance.now();
+
+let frames=0;
+
+function fps(){
+
+frames++;
+
+const now=performance.now();
+
+if(now-last>=1000){
+
+console.log("FPS:",frames);
+
+frames=0;
+
+last=now;
+
+}
+
+requestAnimationFrame(fps);
+
+}
+
+fps();
+
+/* ==========================================================
+   Hidden Developer Mode
+========================================================== */
+
+commands.dev=()=>{
+
+terminalOutput.innerHTML+=`
+
+Developer Mode Enabled
+
+Theme:
+${localStorage.getItem("planetTheme")}
+
+Browser:
+${navigator.userAgent}
+
+`;
+
+};
+
+/* ==========================================================
+   Fake Hack
+========================================================== */
+
+commands.hack=()=>{
+
+terminalOutput.innerHTML+=`
+
+Connecting...
+
+10%
+
+34%
+
+61%
+
+92%
+
+Access Denied
+
+😂 Nice try.
+
+`;
+
+};
+
+/* ==========================================================
+   Credits
+========================================================== */
+
+console.log(
+"%cThe Hard Planet",
+"font-size:28px;color:#35ff88;font-weight:bold;"
+);
+
+console.log(
+"Website by Josiah Duncan."
+);
+
+console.log(
+"Thanks for exploring."
+);
+
+/* ==========================================================
+   End
+========================================================== */
+
+console.log(
+"%cHard Planet OS Ready.",
+"color:#35ff88;font-size:20px;"
+);
+  
+  (() => {
+    console.clear();
+
+    console.log("%cTHE HARD PLANET", "color:#35ff88;font-size:40px;font-weight:bold;");
+    console.log("%cExplorer Mode Activated", "color:#7affc3;font-size:18px;");
+
+    // Flash effect
+    const flash = document.createElement("div");
+    flash.style.position = "fixed";
+    flash.style.inset = "0";
+    flash.style.background = "white";
+    flash.style.opacity = ".15";
+    flash.style.pointerEvents = "none";
+    flash.style.transition = "opacity .8s";
+    flash.style.zIndex = "999999";
+    document.body.appendChild(flash);
+
+    setTimeout(() => flash.style.opacity = "0", 50);
+    setTimeout(() => flash.remove(), 900);
+
+    // Temporary green glow
+    document.body.style.transition = "filter .5s";
+    document.body.style.filter = "drop-shadow(0 0 20px #35ff88)";
+
+    setTimeout(() => {
+        document.body.style.filter = "";
+    }, 2000);
+
+    // Random space message
+    const messages = [
+        "📡 Deep-space transmission received.",
+        "🛰 Orbital scan complete.",
+        "🌌 Nebula detected nearby.",
+        "🪐 Welcome back, Explorer.",
+        "⭐ All systems operational."
+    ];
+
+    const msg = document.createElement("div");
+
+    msg.textContent =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    msg.style.position = "fixed";
+    msg.style.top = "20px";
+    msg.style.left = "50%";
+    msg.style.transform = "translateX(-50%)";
+    msg.style.padding = "14px 24px";
+    msg.style.background = "#111";
+    msg.style.color = "#35ff88";
+    msg.style.border = "1px solid #35ff88";
+    msg.style.borderRadius = "12px";
+    msg.style.fontFamily = "Consolas, monospace";
+    msg.style.zIndex = "999999";
+
+    document.body.appendChild(msg);
+
+    setTimeout(() => {
+        msg.style.transition = ".5s";
+        msg.style.opacity = "0";
+        setTimeout(() => msg.remove(), 500);
+    }, 4000);
+
+    console.log("%cInjection Complete ✓", "color:#35ff88;");
+})();
+  </script>
+
+</body>
+
+</html>
